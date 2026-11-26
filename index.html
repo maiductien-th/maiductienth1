@@ -43,42 +43,49 @@
         <!-- BIGGEST CATCH OF THE ROUND CARD (Matches reference image 1!) -->
         <div class="record-card" id="record-card">
           <div class="record-avatar-ring">
-            <img id="record-fish-img" src="" alt="Cá lớn nhất vòng" />
+            <img id="record-fish-img" src="assets/fish/rare/ca_tieu_con.png" alt="Cá lớn nhất vòng" />
           </div>
           <div class="record-info">
             <div class="record-kicker">CÁ LỚN NHẤT VÒNG</div>
             <div class="record-fish-name" id="record-fish-name">Đang chờ cần thủ...</div>
-            <div class="record-catcher" id="record-catcher">Comment "1" để vào câu ngay!</div>
+            <div class="record-catcher-row">
+              <img class="mini-avt hidden" id="record-catcher-avt" src="assets/faces/face_01.png" alt="" />
+              <span class="record-catcher" id="record-catcher">Comment "1" để vào câu ngay!</span>
+            </div>
           </div>
           <div class="record-weight-box" id="record-weight-box">0,0 kg</div>
         </div>
 
         <!-- GIFT / FEATURE ANNOUNCEMENT BANNER -->
         <div class="gift-banner hidden" id="gift-banner">
-          <img class="gift-banner-img" id="gift-banner-img" src="" alt="" />
+          <img class="gift-banner-img" id="gift-banner-img" src="assets/gear/bait_green.png" alt="" />
           <div class="gift-banner-body">
             <div class="gift-banner-title" id="gift-banner-title">Tặng quà</div>
             <div class="gift-banner-sub" id="gift-banner-sub">Đã nhận vật phẩm!</div>
           </div>
         </div>
 
-        <!-- ZOOM INDICATOR CHIP (visible during 5s camera focus, never overlaps gift banner) -->
+        <!-- ZOOM INDICATOR CHIP WITH PLAYER TIKTOK AVATAR -->
         <div class="zoom-chip hidden" id="zoom-chip">
+          <img class="zoom-avt" id="zoom-chip-avt" src="assets/faces/face_01.png" alt="" />
           <span class="zoom-pulse"></span>
           <span id="zoom-chip-text">Đang soi cần thủ · 5s</span>
         </div>
       </header>
 
-      <!-- RARE FISH TOAST CARD -->
+      <!-- RARE FISH TOAST CARD WITH PLAYER TIKTOK AVATAR -->
       <div class="rare-toast hidden" id="rare-toast">
         <div class="rare-toast-badge">✨ CÁ HIẾM ✨</div>
         <div class="rare-toast-row">
           <div class="rare-toast-img-wrap">
-            <img id="rare-toast-img" src="" alt="" />
+            <img id="rare-toast-img" src="assets/fish/rare/ca_rong_cam.png" alt="" />
           </div>
           <div class="rare-toast-info">
             <div class="rare-toast-fish" id="rare-toast-fish">Cá Rồng Cam</div>
-            <div class="rare-toast-catcher" id="rare-toast-catcher">bởi Cần Thủ</div>
+            <div class="rare-catcher-row">
+              <img class="mini-avt" id="rare-toast-avt" src="assets/faces/face_01.png" alt="" />
+              <span class="rare-toast-catcher" id="rare-toast-catcher">Cần Thủ</span>
+            </div>
             <div class="rare-toast-stats">
               <span class="rare-kg" id="rare-toast-kg">46,0 kg</span>
               <span class="rare-xp" id="rare-toast-xp">+65 XP</span>
@@ -87,17 +94,20 @@
         </div>
       </div>
 
-      <!-- LEGENDARY / NIGHTMARE GRAND SHOWCASE MODAL -->
+      <!-- LEGENDARY / NIGHTMARE GRAND SHOWCASE MODAL WITH PLAYER TIKTOK AVATAR -->
       <div class="epic-showcase hidden" id="epic-showcase">
         <div class="epic-rays"></div>
         <div class="epic-card" id="epic-card">
           <div class="epic-tier-badge" id="epic-tier-badge">👑 CÁ HUYỀN THOẠI 👑</div>
           <div class="epic-fish-stage">
-            <img id="epic-fish-img" src="" alt="" />
+            <img id="epic-fish-img" src="assets/fish/legendary/ca_chep_thon_thien.png" alt="" />
           </div>
           <h2 class="epic-fish-name" id="epic-fish-name">Cá Chép Thôn Thiên</h2>
           <div class="epic-weight-pill" id="epic-weight-pill">1.250,0 kg</div>
-          <div class="epic-catcher-line" id="epic-catcher-line">Cần thủ: <strong>VIP</strong> · +350 XP</div>
+          <div class="epic-catcher-badge">
+            <img class="epic-catcher-avt" id="epic-catcher-avt" src="assets/faces/face_01.png" alt="" />
+            <div class="epic-catcher-line" id="epic-catcher-line">Cần thủ: <strong>VIP</strong> · +350 XP</div>
+          </div>
         </div>
       </div>
 
@@ -122,7 +132,7 @@
 
         <!-- Compact hint for streamer -->
         <div class="hint-strip" id="hint-strip">
-          Comment <strong>"1"</strong> vào hồ · Tặng quà mua mồi câu (5 lượt) · Phím <strong>H</strong> mở Admin
+          Comment <strong>"1"</strong> vào hồ · Thả tim / Follow <strong>+1 mồi</strong> · Tặng quà <strong>+5 mồi</strong> · Phím <strong>H</strong> mở Admin
         </div>
       </footer>
 
@@ -202,11 +212,11 @@
         <div class="admin-section">
           <div class="section-title">Giả Lập Tương Tác TikTok</div>
           <div class="btn-grid-2">
-            <button class="adm-btn btn-primary" id="act-join">🎣 Comment "1" (Vào hồ)</button>
-            <button class="adm-btn btn-gold" id="act-buy-bait">🪱 Tặng Quà Mua Mồi (+5)</button>
+            <button class="adm-btn btn-primary" id="act-join">🎣 Comment "1" (Ngẫu nhiên)</button>
+            <button class="adm-btn btn-gold" id="act-buy-bait">🪱 Quà Mua Mồi (+5)</button>
             <button class="adm-btn" id="act-comment">💬 Giả Lập Comment</button>
-            <button class="adm-btn" id="act-like">❤️ Giả Lập Thả Tim</button>
-            <button class="adm-btn" id="act-follow">➕ Giả Lập Follow</button>
+            <button class="adm-btn btn-primary" id="act-like">❤️ Thả Tim (+1 Mồi)</button>
+            <button class="adm-btn btn-primary" id="act-follow">➕ Follow (+1 Mồi)</button>
             <button class="adm-btn" id="act-zoom">🎯 Test Soi Camera 5s</button>
           </div>
         </div>
@@ -214,16 +224,17 @@
         <div class="admin-section">
           <div class="section-title">Giả Lập Quà Trang Bị, Nhân Viên & Buff</div>
           <div class="btn-grid-2">
+            <button class="adm-btn btn-teal" id="act-gift-char">🎭 Quà Đổi Nhân Vật</button>
+            <button class="adm-btn btn-teal" id="act-gift-boat">🚣 Quà Thuyền (Giữa Sông)</button>
             <button class="adm-btn" id="act-gift-tent">⛺ Quà Lều Cắm Trại</button>
-            <button class="adm-btn" id="act-gift-boat">🚣 Quà Thuyền Gỗ</button>
             <button class="adm-btn" id="act-gift-tractor">🚜 Quà Máy Cày Độ</button>
             <button class="adm-btn" id="act-gift-ferrari">🏎️ Quà Siêu Xe Ferrari</button>
             <button class="adm-btn btn-gold" id="act-gift-lambo">🏎️ Quà Lamborghini</button>
             <button class="adm-btn btn-gold" id="act-gift-sub">🚤 Quà Tàu Ngầm VIP</button>
             <button class="adm-btn btn-teal" id="act-gift-waiter">🍽️ Quà Gọi Đồ Ăn (NV)</button>
-            <button class="adm-btn btn-teal" id="act-gift-buff-common">🔥 Quà Buff Thường</button>
+            <button class="adm-btn" id="act-gift-buff-common">🔥 Quà Buff Thường</button>
             <button class="adm-btn btn-crimson" id="act-gift-buff-special">⚡ Quà Buff Đặc Biệt</button>
-            <button class="adm-btn" id="act-gift-random">🎁 Quà Ngẫu Nhiên</button>
+            <button class="adm-btn full-span" id="act-gift-random">🎁 Quà Ngẫu Nhiên</button>
           </div>
         </div>
 

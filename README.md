@@ -29,14 +29,16 @@ Toàn bộ tài nguyên hình ảnh nhân vật, gương mặt biểu cảm, cá
 
 ## 🎮 Luật Chơi & Tương Tác Chính
 
-- **Bản đồ 1.000 cần thủ**: Sông dài dọc theo 2 bờ (hiển thị 28 slot mỗi màn hình 9:16), hỗ trợ tự động lướt camera hoặc kéo thả / cuộn chuột / kéo thanh cuộn bờ sông bên phải.
-- **Comment `"1"`**: Thêm người chơi vào vị trí trống trên bờ sông (nhân vật + gương mặt hài hước ngẫu nhiên + cần câu + phao + xô). Chưa có mồi và chưa tự động thả câu.
-- **Tặng quà Mua Mồi** *(mặc định: Rose / Hoa Hồng)*: Cấp **5 lượt thả câu**, đặt túi mồi cạnh nhân vật, zoom camera 5 giây và bắt đầu tự động câu cá.
-- **Tặng quà Trang Bị & Phương Tiện** *(Lều, Thuyền Gỗ, Máy Cày, Ferrari, Lamborghini, Tàu Ngầm)*: Xuất hiện trực tiếp cạnh/sau nhân vật, zoom 5 giây, đọc thông báo AI và tăng vĩnh viễn tỉ lệ câu cá **Huyền Thoại / Ác Mộng**.
-- **Tặng quà Gọi Đồ Ăn** *(mặc định: Coffee / Cà Phê)*: Nhân viên phục vụ xuất hiện bên cạnh bưng khay món ăn, tăng tốc cắn câu và zoom 5 giây.
-- **Tặng quà Buff Thường / Buff Đặc Biệt**: Kích hoạt vòng hào quang rồng/chiến thần quanh nhân vật cho lượt câu tiếp theo (Buff Thường tăng mạnh tỉ lệ **Huyền Thoại**, Buff Đặc Biệt tăng cực mạnh tỉ lệ **Ác Mộng**).
-- **Hệ thống Cá & Tỉ Lệ Gốc**: Thường **60%** · Hiếm **35%** · Huyền Thoại **4%** · Ác Mộng **1%** *(chỉ tăng Huyền Thoại & Ác Mộng khi lên cấp hoặc có trang bị/buff từ quà tặng)*. Câu được **Cá Hiếm** sẽ hiển thị thẻ ảnh cá; câu được **Huyền Thoại / Ác Mộng** sẽ zoom camera 5 giây + bung khung vinh danh toàn màn hình + đọc giọng AI.
-- **Thời tiết động**: Tự động luân chuyển **Trời Mưa** (`TRỜI MƯA · CÁ LỚN DỄ CẮN`), **Trời Nắng**, **Giờ Vàng** (`x1.5 XP`).
+- **Bản đồ sông uốn lượn 1.000 cần thủ**: Sông chữ S uốn lượn liền mạch dọc theo 2 bờ (28 slot/màn hình 9:16, tối đa 1.000 slot), hỗ trợ tự động lướt camera hoặc kéo thả / cuộn chuột / kéo thanh cuộn bờ sông bên phải.
+- **Comment `"1"`**: Thêm người chơi vào **vị trí trống ngẫu nhiên** dọc 2 bên bờ sông (nhân vật + gương mặt hài hước + cần câu + phao + xô).
+- **Follow / Thả tim (Like)**: Tặng ngay **+1 lượt mồi câu** (kèm XP, tim bay và tăng tốc cắn câu) để bắt đầu tự động thả câu ngay lập tức.
+- **Tặng quà Mua Mồi** *(mặc định: Rose / Hoa Hồng)*: Cấp **+5 lượt thả câu**, đặt túi mồi cạnh nhân vật, zoom camera 5 giây (hiện Avatar TikTok) và tự động câu.
+- **Tặng quà Đổi Nhân Vật** *(mặc định: Hat / Đổi nhân vật)*: Biến hình sang nhân vật và gương mặt biểu cảm mới ngẫu nhiên + zoom 5 giây.
+- **Tặng quà Thuyền Gỗ / Tàu Ngầm**: Người chơi **ngồi trực tiếp lên thuyền (hoặc tàu ngầm) chèo ra giữa sông câu**, zoom 5 giây và tăng nhẹ tỉ lệ cá khủng.
+- **Tặng quà Trang Bị & Phương Tiện** *(Lều, Máy Cày, Ferrari, Lamborghini)* & **Gọi Đồ Ăn (Nhân Viên Phục Vụ)**: Xuất hiện cạnh nhân vật, zoom 5 giây, đọc thông báo AI.
+- **Tặng quà Buff Thường / Buff Đặc Biệt**: Kích hoạt vòng hào quang rồng/chiến thần lượt câu kế tiếp, tăng thêm tỉ lệ Huyền Thoại / Ác Mộng *(chỉ tăng cơ hội, không chắc chắn ra)*.
+- **Tỉ Lệ Cá Cân Bằng**: Thường **74%** · Hiếm **24,8%** · Huyền Thoại **1%** · Ác Mộng **0,2%** *(cấp độ, trang bị và buff tăng thêm tỉ lệ hợp lý, không nổ spam)*. Bảng cá câu được (**Cá Lớn Nhất Vòng**, **Cá Hiếm**, **Huyền Thoại / Ác Mộng**, **BXH**) và **Zoom 5 giây** đều hiển thị **Avatar TikTok** của người chơi.
+- **Thời tiết động**: Luân chuyển **Trời Mưa** (`TRỜI MƯA · CÁ LỚN DỄ CẮN`), **Trời Nắng**, **Giờ Vàng** (`x1.5 XP`).
 - **Phím tắt**: `H` (ẩn/hiện Admin) · `M` (bật/tắt âm thanh) · `Esc` (đóng cửa sổ).
 
 ---
@@ -47,14 +49,14 @@ Toàn bộ tài nguyên hình ảnh nhân vật, gương mặt biểu cảm, cá
 ├── index.html             # Khung game 9:16, HUD, BXH, Bảng Quà và Admin Drawer
 ├── css/style.css          # Giao diện dọc chuẩn OBS / TikTok Live Studio
 ├── js/
-│   ├── asset-manifest.js  # Danh sách 195 tài nguyên cục bộ (không dùng fetch)
-│   ├── assets.js          # Preloader & render giữ đúng aspect ratio + ghép mặt
+│   ├── asset-manifest.js  # Danh sách 194 ảnh & 50 file âm thanh MP3 (không dùng fetch)
+│   ├── assets.js          # Preloader & render giữ đúng aspect ratio + ghép mặt + Avatar TikTok
 │   ├── storage.js         # Lưu Level, XP, BXH và cấu hình quà bằng localStorage
-│   ├── audio.js           # Web Audio SFX, tiếng mưa & bộ đọc AI tiếng Việt
-│   ├── world.js           # Bản đồ sông liền mạch 1000 slot & danh mục quà tặng
-│   ├── game.js            # Engine Canvas 60 FPS, câu cá tự động, thời tiết, zoom 5s
+│   ├── audio.js           # 50 âm thanh MP3 câu cá từ Am.thanh.chuyen.dung.cho.cau.ca.rar & giọng AI
+│   ├── world.js           # Bản đồ sông uốn lượn 1000 slot ngẫu nhiên & danh mục quà tặng
+│   ├── game.js            # Engine Canvas 60 FPS, ngồi thuyền giữa sông, thời tiết, zoom 5s
 │   ├── tiktok.js          # WebSocket TikFinity & chế độ Bot giả lập offline
-│   ├── ui.js              # Xử lý HUD, thông báo, BXH, Bảng Quà & bảng Admin
+│   ├── ui.js              # Xử lý HUD, thông báo kèm Avatar, BXH, Bảng Quà & bảng Admin
 │   └── main.js            # Khởi chạy ứng dụng
-└── assets/                # Hình ảnh đã tách nền & tối ưu từ releases/tag/duancauca
+└── assets/                # Hình ảnh & 50 file âm thanh MP3 từ releases/tag/duancauca
 ```

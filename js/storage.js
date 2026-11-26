@@ -9,6 +9,7 @@
 
   const DEFAULT_GIFT_MAPPINGS = {
     bait: 'rose, hoa hồng, hoa hong, tiktok, tim, heart, mồi, moi, gg, kem, ice cream',
+    change_char: 'hat, mũ bảo hiểm, đổi nhân vật, doi nhan vat, đổi skin, doi skin, biến hình, bien hinh, nón, non',
     tent: 'doughnut, bánh rán, banh ran, lều, leu, tent, donut',
     boat: 'perfume, nước hoa, nuoc hoa, cap, mũ, mu, thuyền, thuyen, boat',
     tractor: 'heart me, trái tim tay, trai tim tay, máy cày, may cay, tractor, panda',
@@ -16,7 +17,7 @@
     lamborghini: 'lion, sư tử, su tu, sports car, lamborghini, lambo, castle',
     submarine: 'universe, vũ trụ, vu tru, tàu ngầm, tau ngam, submarine, whale, cá voi',
     waiter: 'coffee, cà phê, ca phe, burger, pizza, đồ ăn, do an, trà sữa, tra sua, phục vụ',
-    buff_common: 'finger heart, ngón tay trái tim, buff thường, buff thuong, gg, rose bouquet, bó hoa',
+    buff_common: 'finger heart, ngón tay trái tim, buff thường, buff thuong, rose bouquet, bó hoa',
     buff_special: 'galaxy, thiên hà, thien ha, crown, vương miện, vuong mien, buff đặc biệt, buff dac biet, dragon, rồng',
     zoom: 'sunglasses, kính râm, kinh ram, soi, zoom, spotlight, camera, microphone, mic'
   };

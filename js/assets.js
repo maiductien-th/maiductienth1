@@ -79,12 +79,19 @@
 
     getAvatar(url) {
       if (!url) return null;
+      // Already preloaded local manifest image -> return immediately with zero network/CORS!
+      const preloaded = this.images.get(url);
+      if (preloaded && preloaded.complete && preloaded.naturalWidth > 0) return preloaded;
+
       const existing = this.avatarCache.get(url);
       if (existing) {
         return existing.loaded ? existing.img : null;
       }
       const entry = { img: new Image(), loaded: false };
-      entry.img.crossOrigin = 'anonymous';
+      // Only set crossOrigin for external http(s) TikTok avatar URLs, NEVER for local file:// paths!
+      if (/^https?:/i.test(url)) {
+        entry.img.crossOrigin = 'anonymous';
+      }
       entry.img.onload = () => {
         entry.loaded = entry.img.naturalWidth > 0;
       };
@@ -94,6 +101,82 @@
       entry.img.src = url;
       this.avatarCache.set(url, entry);
       return null;
+    }
+
+    /**
+     * Resolve a displayable circular avatar URL for DOM <img> overlays (100% file:// zero-CORS!):
+     * - Returns real TikTok profilePictureUrl when connected live via TikFinity
+     * - Falls back cleanly to their local meme face or character sprite when offline
+     */
+    getPlayerAvatarSrc(player) {
+      if (!player) return '';
+      if (player.profile && player.profile.avatarUrl) {
+        return player.profile.avatarUrl;
+      }
+      if (player.charMeta && !player.charMeta.hasFace && player.faceMeta) {
+        return player.faceMeta.path;
+      }
+      return player.charMeta ? player.charMeta.path : 'assets/faces/face_01.png';
+    }
+
+    /**
+     * Draw a crisp circular TikTok Avatar (or character+face portrait fallback) directly on Canvas!
+     */
+    drawPlayerAvatarCircle(ctx, player, cx, cy, radius, borderColor) {
+      if (!player) return;
+      const tiktokUrl = player.profile && player.profile.avatarUrl;
+      const tiktokImg = tiktokUrl ? this.getAvatar(tiktokUrl) : null;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (tiktokImg) {
+        ctx.drawImage(tiktokImg, cx - radius, cy - radius, radius * 2, radius * 2);
+      } else {
+        // Colorful deterministic portrait backdrop + character head & meme face!
+        let hash = 0;
+        const nm = player.name || 'P';
+        for (let i = 0; i < nm.length; i++) hash = (hash * 31 + nm.charCodeAt(i)) | 0;
+        const hue = Math.abs(hash) % 360;
+        ctx.fillStyle = `hsl(${hue}, 52%, 28%)`;
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+        const body = player.charMeta ? this.get(player.charMeta.path) : null;
+        if (body) {
+          const targetH = radius * 3.1;
+          const sc = targetH / body.naturalHeight;
+          const dw = body.naturalWidth * sc;
+          const dh = body.naturalHeight * sc;
+          const dx = cx - dw * 0.5;
+          const dy = cy - radius * 0.88;
+          ctx.drawImage(body, dx, dy, dw, dh);
+          if (!player.charMeta.hasFace && player.charMeta.faceAnchor && player.faceMeta) {
+            const face = this.get(player.faceMeta.path);
+            if (face) {
+              const [fx, fy, fwR, fhR] = player.charMeta.faceAnchor;
+              const bw = dw * fwR;
+              const bh = dh * fhR;
+              const fsc = Math.min(bw / face.naturalWidth, bh / face.naturalHeight);
+              const fdw = face.naturalWidth * fsc;
+              const fdh = face.naturalHeight * fsc;
+              ctx.drawImage(face, dx + dw * fx - fdw * 0.5, dy + dh * fy - fdh * 0.5, fdw, fdh);
+            }
+          }
+        }
+      }
+      ctx.restore();
+
+      if (borderColor) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = borderColor;
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     /**

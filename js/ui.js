@@ -1,5 +1,5 @@
 // =========================================================
-// HUD, OVERLAYS, LEADERBOARD, GIFT GUIDE & ADMIN DRAWER UI
+// HUD, OVERLAYS (WITH TIKTOK AVATARS), BXH & ADMIN DRAWER UI
 // =========================================================
 (function (global) {
   'use strict';
@@ -41,6 +41,7 @@
         recordCard: $('record-card'),
         recordFishImg: $('record-fish-img'),
         recordFishName: $('record-fish-name'),
+        recordCatcherAvt: $('record-catcher-avt'),
         recordCatcher: $('record-catcher'),
         recordWeightBox: $('record-weight-box'),
 
@@ -50,11 +51,13 @@
         giftBannerSub: $('gift-banner-sub'),
 
         zoomChip: $('zoom-chip'),
+        zoomChipAvt: $('zoom-chip-avt'),
         zoomChipText: $('zoom-chip-text'),
 
         rareToast: $('rare-toast'),
         rareToastImg: $('rare-toast-img'),
         rareToastFish: $('rare-toast-fish'),
+        rareToastAvt: $('rare-toast-avt'),
         rareToastCatcher: $('rare-toast-catcher'),
         rareToastKg: $('rare-toast-kg'),
         rareToastXp: $('rare-toast-xp'),
@@ -64,6 +67,7 @@
         epicFishImg: $('epic-fish-img'),
         epicFishName: $('epic-fish-name'),
         epicWeightPill: $('epic-weight-pill'),
+        epicCatcherAvt: $('epic-catcher-avt'),
         epicCatcherLine: $('epic-catcher-line'),
 
         liveFeed: $('live-feed'),
@@ -109,7 +113,6 @@
         this.el.audioUnlockBtn.classList.add('hidden');
         this.voice.speak('Âm thanh và giọng đọc AI đã sẵn sàng! Comment số 1 để vào câu cá vạn cân!', 2);
       });
-      // Show subtle audio unlock prompt if browser initially blocks AudioContext
       setTimeout(() => {
         if (!this.sound.unlocked && this.sound.enabled) {
           this.el.audioUnlockBtn.classList.remove('hidden');
@@ -126,7 +129,6 @@
       this.el.btnToggleSound.addEventListener('click', () => this.setSound(!this.sound.enabled));
       this.el.btnToggleVoice.addEventListener('click', () => this.setVoice(!this.voice.enabled));
 
-      // Modal close buttons
       document.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = document.getElementById(btn.dataset.close);
@@ -134,7 +136,6 @@
         });
       });
 
-      // BXH tabs
       document.querySelectorAll('.bxh-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.bxh-tab').forEach((b) => b.classList.remove('active'));
@@ -146,7 +147,6 @@
     }
 
     _bindAdmin() {
-      // Admin tabs
       document.querySelectorAll('.admin-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.admin-tab').forEach((b) => b.classList.remove('active'));
@@ -159,7 +159,6 @@
         });
       });
 
-      // Checkboxes
       this.el.chkBot.addEventListener('change', (e) => {
         this.storage.settings.botEnabled = e.target.checked;
         this.storage.scheduleSave();
@@ -189,7 +188,6 @@
         this.storage.scheduleSave();
       });
 
-      // Quick Test Actions
       const pickOrCreatePlayer = () => {
         let p = this.game.getRandomPlayer();
         if (!p) {
@@ -210,17 +208,17 @@
 
       document.getElementById('act-comment').addEventListener('click', () => {
         const p = pickOrCreatePlayer();
-        const lines = ['Kéo cá ác mộng coi!', 'Cho tui lên sóng với!', 'Hồ câu đông vui quá!', 'Nổ hũ cá rồng đi!'];
+        const lines = ['Sông uốn lượn quá đẹp!', 'Lên thuyền ra giữa sông coi!', 'Thả tim lấy mồi liền!', 'Đổi skin ngầu quá!'];
         this.game.handleComment(p.key, p.name, lines[Math.floor(Math.random() * lines.length)]);
       });
 
       document.getElementById('act-like').addEventListener('click', () => {
-        const p = pickOrCreatePlayer();
-        this.game.handleLike(p.key, p.name, 10);
+        const p = this.game.getRandomPlayer((x) => x.bait === 0) || pickOrCreatePlayer();
+        this.game.handleLike(p.key, p.name, 10, '', { forceBait: true });
       });
 
       document.getElementById('act-follow').addEventListener('click', () => {
-        const p = pickOrCreatePlayer();
+        const p = this.game.getRandomPlayer((x) => x.bait === 0) || pickOrCreatePlayer();
         this.game.handleFollow(p.key, p.name);
       });
 
@@ -230,11 +228,14 @@
       });
 
       const bindGiftBtn = (btnId, actionId) => {
-        document.getElementById(btnId).addEventListener('click', () => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        el.addEventListener('click', () => {
           const p = pickOrCreatePlayer();
           this.game.triggerGiftAction(p.key, p.name, actionId, global.GIFT_CATALOG[actionId].shortName);
         });
       };
+      bindGiftBtn('act-gift-char', 'change_char');
       bindGiftBtn('act-gift-tent', 'tent');
       bindGiftBtn('act-gift-boat', 'boat');
       bindGiftBtn('act-gift-tractor', 'tractor');
@@ -287,7 +288,6 @@
         this._updateAdminStats();
       });
 
-      // TikFinity connect / disconnect
       this.el.btnWsConnect.addEventListener('click', () => {
         if (this.tikfinity.status === 'online' || this.tikfinity.status === 'connecting') {
           this.tikfinity.disconnect(true);
@@ -407,7 +407,7 @@
     }
 
     // =========================================================
-    // ENGINE CALLBACK HANDLERS
+    // ENGINE CALLBACK HANDLERS (ALL DISPLAY PLAYER TIKTOK AVATAR!)
     // =========================================================
     updateWSStatus(state, message) {
       this.el.wsDot.className = 'ws-dot ' + (state === 'online' ? 'online' : state === 'connecting' ? 'connecting' : '');
@@ -432,25 +432,38 @@
         this.el.recordFishImg.src = 'assets/fish/rare/ca_tieu_con.png';
         this.el.recordFishName.textContent = 'Đang chờ cần thủ...';
         this.el.recordCatcher.textContent = 'Comment "1" để vào câu ngay!';
+        this.el.recordCatcherAvt.classList.add('hidden');
         this.el.recordWeightBox.textContent = '0,0 kg';
         return;
       }
       this.el.recordFishImg.src = rec.path;
       this.el.recordFishName.textContent = rec.fishName;
       this.el.recordCatcher.textContent = rec.catcher;
+      if (rec.catcherAvatar) {
+        this.el.recordCatcherAvt.src = rec.catcherAvatar;
+        this.el.recordCatcherAvt.classList.remove('hidden');
+      } else {
+        this.el.recordCatcherAvt.classList.add('hidden');
+      }
       this.el.recordWeightBox.textContent = global.formatKg(rec.weight) + ' kg';
       this.el.recordCard.classList.remove('record-flash');
       void this.el.recordCard.offsetWidth;
       this.el.recordCard.classList.add('record-flash');
     }
 
-    updateZoomChip(active, reason, secs) {
+    updateZoomChip(active, reason, secs, avatarSrc) {
       if (!active) {
         this.el.zoomChip.classList.add('hidden');
         return;
       }
+      if (avatarSrc) {
+        this.el.zoomChipAvt.src = avatarSrc;
+        this.el.zoomChipAvt.classList.remove('hidden');
+      } else {
+        this.el.zoomChipAvt.classList.add('hidden');
+      }
       this.el.zoomChip.classList.remove('hidden');
-      this.el.zoomChipText.textContent = `🎯 ${reason} · ${secs}s`;
+      this.el.zoomChipText.textContent = `${reason} · ${secs}s`;
     }
 
     updateCameraScrollbar(ratio, occRatio, topSlot) {
@@ -473,11 +486,17 @@
     }
 
     showRareCatch(ev) {
-      // Do not interrupt active Legendary/Nightmare showcase
       if (!this.el.epicShowcase.classList.contains('hidden')) return;
       this.el.rareToastImg.src = ev.fish.path;
       this.el.rareToastFish.textContent = ev.fish.name;
-      this.el.rareToastCatcher.textContent = `Cần thủ: ${ev.player.name}`;
+      this.el.rareToastCatcher.textContent = ev.player.name;
+      const av = ev.catcherAvatar || this.game.assets.getPlayerAvatarSrc(ev.player);
+      if (av) {
+        this.el.rareToastAvt.src = av;
+        this.el.rareToastAvt.classList.remove('hidden');
+      } else {
+        this.el.rareToastAvt.classList.add('hidden');
+      }
       this.el.rareToastKg.textContent = global.formatKg(ev.weight) + ' kg';
       this.el.rareToastXp.textContent = `+${ev.xp} XP`;
       this.el.rareToast.classList.remove('hidden');
@@ -495,6 +514,13 @@
       this.el.epicFishImg.src = ev.fish.path;
       this.el.epicFishName.textContent = ev.fish.name;
       this.el.epicWeightPill.textContent = global.formatKg(ev.weight) + ' kg';
+      const av = ev.catcherAvatar || this.game.assets.getPlayerAvatarSrc(ev.player);
+      if (av) {
+        this.el.epicCatcherAvt.src = av;
+        this.el.epicCatcherAvt.classList.remove('hidden');
+      } else {
+        this.el.epicCatcherAvt.classList.add('hidden');
+      }
       this.el.epicCatcherLine.innerHTML = `Cần thủ: <strong>${this._escape(ev.player.name)}</strong> · +${ev.xp} XP`;
       this.el.epicShowcase.classList.remove('hidden');
       clearTimeout(this._epicTimer);
@@ -540,9 +566,12 @@
             this.bxhTab === 'best' && p.bestFishName
               ? `Kỷ lục: ${this._escape(p.bestFishName)} · Lv.${p.level}`
               : `Lv.${p.level} · ${p.catchCount || 0} con cá${p.vip ? ' · VIP ' + p.vip : ''}`;
+          const livePlayer = this.game.players.get(p.key);
+          const avSrc = p.avatarUrl || (livePlayer ? this.game.assets.getPlayerAvatarSrc(livePlayer) : 'assets/characters/char_01.png');
           return `
             <div class="bxh-row${topCls}">
               <div class="bxh-rank">${rank}</div>
+              <img class="bxh-avt" src="${avSrc}" alt="" />
               <div class="bxh-meta">
                 <div class="bxh-name">${this._escape(p.name)}</div>
                 <div class="bxh-sub">${sub}</div>
@@ -597,7 +626,7 @@
         • Tốc độ khung hình: <strong>${this.game.fps} FPS</strong><br/>
         • Tài nguyên đã nạp: <strong>${this.game.assets.images.size} / ${this.game.assets.totalCount} ảnh</strong> (lỗi: ${this.game.assets.failed.size})<br/>
         • Nhân vật: ${m.characters.length} · Gương mặt: ${m.faces.length} · Cá: ${totalFish} · Buff: ${m.buffs.common.length + m.buffs.special.length}<br/>
-        • Tỉ lệ gốc: Thường 60% · Hiếm 35% · Huyền Thoại 4% · Ác Mộng 1%
+        • Tỉ lệ gốc: Thường 74% · Hiếm 24,8% · Huyền Thoại 1% · Ác Mộng 0,2%
       `;
     }
 

@@ -23,7 +23,7 @@
       onStatsUpdate: (s) => ui && ui.updateStats(s),
       onWeatherChange: (w) => ui && ui.updateWeather(w),
       onRecordUpdate: (r) => ui && ui.updateRecord(r),
-      onZoomState: (active, reason, secs) => ui && ui.updateZoomChip(active, reason, secs),
+      onZoomState: (active, reason, secs, avatarSrc) => ui && ui.updateZoomChip(active, reason, secs, avatarSrc),
       onCameraUpdate: (ratio, occRatio, topSlot) => ui && ui.updateCameraScrollbar(ratio, occRatio, topSlot),
       onGiftBanner: (d) => ui && ui.showGiftBanner(d),
       onRareCatch: (ev) => ui && ui.showRareCatch(ev),

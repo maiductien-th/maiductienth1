@@ -133,6 +133,7 @@
         'tent',
         'waiter',
         'buff_common',
+        'change_char',
         'zoom',
         'bait'
       ];
@@ -158,6 +159,7 @@
       if (coins >= 25) return 'tent';
       if (coins >= 10) return 'buff_common';
       if (coins >= 5) return 'waiter';
+      if (coins >= 3) return 'change_char';
       return 'bait';
     }
   }
@@ -178,17 +180,17 @@
 
   const BOT_COMMENTS = [
     'kéo con cá mập coi!',
-    'hồ này nhiều cá khủng quá',
-    'nổ cá ác mộng đi trời ơi',
-    'ai mua mồi chung không',
-    'cần câu xịn thế!',
+    'sông uốn lượn đẹp quá shop ơi',
+    'thả tim lấy mồi câu liền!',
+    'lên thuyền ra giữa sông câu cho oách',
+    'đổi nhân vật coi ra skin gì nào',
     'trời mưa cá lớn dễ cắn ghê',
     'soi camera tui với shop ơi',
     'cho tui 1 con cá chép rồng!',
     'lên siêu xe đi anh em',
     'gọi phục vụ mang phở ra bờ',
     'cá tiểu côn nặng ghê',
-    'tặng hoa hồng lấy mồi nè!'
+    'tặng hoa hồng lấy 5 lượt mồi nè!'
   ];
 
   class BotSimulator {
@@ -200,18 +202,17 @@
     }
 
     seedInitialLake() {
-      // Seed 16 lively anglers on the first screen so opening index.html looks immediately vibrant!
+      // Seed 16 anglers scattered RANDOMLY along the winding river!
       const count = 16;
       for (let i = 0; i < count; i++) {
         const name = this._nextName();
-        // Mix: most bought bait & are actively fishing, 3 waiting for bait so both states are visible
-        const initBait = i % 5 === 4 ? 0 : 5 + (i % 4);
+        const initBait = i % 5 === 4 ? 0 : 4 + (i % 4);
         const p = this.game.addPlayer('bot_' + i + '_' + name, name, '', {
           silent: true,
           initialBait: initBait
         });
         if (p) {
-          p.profile.level = 1 + (i % 9);
+          p.profile.level = 1 + (i % 7);
           if (i === 1) {
             p.props.add('tractor');
             p.profile.vip = 1;
@@ -219,14 +220,15 @@
             p.props.add('tent');
             p.profile.vip = 1;
           } else if (i === 7) {
+            // Starts seated in the wooden boat out in the middle of the winding river!
             p.props.add('boat');
+            p.boatLerp = 1.0;
             p.profile.vip = 2;
           }
-          // Stagger initial fishing timers so bites happen naturally one after another!
           if (p.state === 'CASTING') {
             p.state = 'FISHING';
-            p.stateDuration = 4 + Math.random() * 8;
-            p.stateTimer = 1.2 + Math.random() * 7;
+            p.stateDuration = 5 + Math.random() * 8;
+            p.stateTimer = 1.4 + Math.random() * 7.5;
           }
         }
       }
@@ -256,7 +258,7 @@
 
     _scheduleNext() {
       if (!this.enabled) return;
-      const delay = 2600 + Math.random() * 3400;
+      const delay = 2800 + Math.random() * 3600;
       this.timer = setTimeout(() => {
         if (!this.enabled) return;
         this._step();
@@ -268,40 +270,34 @@
       const roll = Math.random();
       const playerCount = this.game.players.size;
 
-      if (playerCount < 24 && roll < 0.24) {
-        // Bot joins via comment "1" (starts with 0 bait!)
+      if (playerCount < 24 && roll < 0.22) {
         const name = this._nextName();
         this.game.handleComment('bot_' + Date.now() + '_' + Math.random(), name, '1');
-      } else if (roll < 0.44) {
-        // Bot waiting for bait buys bait!
+      } else if (roll < 0.42) {
         const waiter = this.game.getRandomPlayer((p) => p.bait === 0) || this.game.getRandomPlayer();
         if (waiter) {
           this.game.triggerGiftAction(waiter.key, waiter.name, 'bait', 'Hoa Hồng', '', {
             skipZoom: Math.random() < 0.45
           });
         }
-      } else if (roll < 0.66) {
-        // Bot comments
+      } else if (roll < 0.62) {
         const p = this.game.getRandomPlayer();
         if (p) {
           const msg = BOT_COMMENTS[Math.floor(Math.random() * BOT_COMMENTS.length)];
           this.game.handleComment(p.key, p.name, msg);
         }
-      } else if (roll < 0.82) {
-        // Bot likes
+      } else if (roll < 0.78) {
         const p = this.game.getRandomPlayer();
         if (p) {
-          this.game.handleLike(p.key, p.name, 2 + Math.floor(Math.random() * 8));
+          this.game.handleLike(p.key, p.name, 2 + Math.floor(Math.random() * 8), '', { allowRandom: true });
         }
-      } else if (roll < 0.89) {
-        // Bot follows
+      } else if (roll < 0.87) {
         const p = this.game.getRandomPlayer();
         if (p) this.game.handleFollow(p.key, p.name);
       } else {
-        // Fun showcase gift (tent, boat, tractor, ferrari, waiter, buff_common, buff_special)
         const p = this.game.getRandomPlayer();
         if (p) {
-          const pool = ['waiter', 'buff_common', 'tent', 'boat', 'tractor', 'buff_special', 'ferrari', 'zoom'];
+          const pool = ['change_char', 'waiter', 'buff_common', 'tent', 'boat', 'tractor', 'buff_special', 'ferrari', 'zoom'];
           const actionId = pool[Math.floor(Math.random() * pool.length)];
           this.game.triggerGiftAction(p.key, p.name, actionId, global.GIFT_CATALOG[actionId].shortName);
         }
