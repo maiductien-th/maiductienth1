@@ -172,6 +172,29 @@
       }
 
       this.slots = this._buildSlots();
+      this.signboards = this._buildSignboards();
+    }
+
+    /**
+     * Place wooden gift signboards naturally inside the wide open grassy meadows
+     * formed by each dramatic S-curve bend (2 per tile, well clear of water & anglers!).
+     */
+    _buildSignboards() {
+      const boards = [];
+      for (let i = 0; i < this.numTiles; i++) {
+        const tile = this.tileSequence[i];
+        const baseY = i * this.tileH;
+        if (tile.id === 'tile_wind_a') {
+          // Upper-right lush open meadow & lower-left mossy clearing
+          boards.push({ x: 446, y: baseY + 258, w: 152, tilt: 0.022, side: 'right' });
+          boards.push({ x: 94, y: baseY + 675, w: 154, tilt: -0.020, side: 'left' });
+        } else {
+          // Upper-left woodland meadow & lower-right fenced grass meadow
+          boards.push({ x: 98, y: baseY + 358, w: 156, tilt: -0.022, side: 'left' });
+          boards.push({ x: 440, y: baseY + 735, w: 156, tilt: 0.020, side: 'right' });
+        }
+      }
+      return boards;
     }
 
     /**

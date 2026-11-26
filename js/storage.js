@@ -5,21 +5,21 @@
   'use strict';
 
   const STORAGE_KEY_PROFILES = 'ccvc_profiles_v1';
-  const STORAGE_KEY_SETTINGS = 'ccvc_settings_v1';
+  const STORAGE_KEY_SETTINGS = 'ccvc_settings_v2';
 
   const DEFAULT_GIFT_MAPPINGS = {
-    bait: 'rose, hoa hồng, hoa hong, tiktok, tim, heart, mồi, moi, gg, kem, ice cream',
-    change_char: 'hat, mũ bảo hiểm, đổi nhân vật, doi nhan vat, đổi skin, doi skin, biến hình, bien hinh, nón, non',
-    tent: 'doughnut, bánh rán, banh ran, lều, leu, tent, donut',
-    boat: 'perfume, nước hoa, nuoc hoa, cap, mũ, mu, thuyền, thuyen, boat',
-    tractor: 'heart me, trái tim tay, trai tim tay, máy cày, may cay, tractor, panda',
-    ferrari: 'money gun, súng tiền, sung tien, ferrari, siêu xe, sieu xe, corgi',
-    lamborghini: 'lion, sư tử, su tu, sports car, lamborghini, lambo, castle',
-    submarine: 'universe, vũ trụ, vu tru, tàu ngầm, tau ngam, submarine, whale, cá voi',
-    waiter: 'coffee, cà phê, ca phe, burger, pizza, đồ ăn, do an, trà sữa, tra sua, phục vụ',
-    buff_common: 'finger heart, ngón tay trái tim, buff thường, buff thuong, rose bouquet, bó hoa',
-    buff_special: 'galaxy, thiên hà, thien ha, crown, vương miện, vuong mien, buff đặc biệt, buff dac biet, dragon, rồng',
-    zoom: 'sunglasses, kính râm, kinh ram, soi, zoom, spotlight, camera, microphone, mic'
+    bait: 'hoa hồng, hoa hong, rose',
+    change_char: 'nước hoa, nuoc hoa, perfume, đổi nhân vật, doi nhan vat',
+    tent: 'chuyển động chậm, chuyen dong cham, slow motion, ốc sên, oc sen, snail, lều, leu',
+    boat: 'tay cầm chơi game, tay cam choi game, gamepad, game controller, controller, thuyền, thuyen, boat',
+    tractor: 'rosa, máy cày, may cay, tractor',
+    ferrari: 'thả tim, tha tim, hand heart, hand hearts, heart me, finger heart, ferrari',
+    lamborghini: 'bánh vòng, banh vong, bánh rán, banh ran, doughnut, donut, lamborghini, lambo',
+    submarine: 'bó hoa, bo hoa, flower bouquet, bouquet, flowers, tàu ngầm, tau ngam, submarine',
+    waiter: 'mũ và ria mép, mu va ria mep, hat and mustache, hat & mustache, cowboy, đồ ăn, do an, coffee',
+    buff_common: 'vòng cổ tình bạn, vong co tinh ban, friendship necklace, necklace, buff thường, buff thuong',
+    buff_special: 'rose hand, hand rose, bàn tay hoa hồng, ban tay hoa hong, buff đặc biệt, buff dac biet, galaxy',
+    zoom: 'ok, soi camera, spotlight, zoom, kính râm, sunglasses'
   };
 
   const DEFAULT_SETTINGS = {
@@ -28,6 +28,7 @@
     soundEnabled: true,
     voiceEnabled: true,
     showChatFeed: true,
+    showMapSignboards: true,
     cameraAutoScroll: true,
     scrollSpeed: 26,
     giftMappings: Object.assign({}, DEFAULT_GIFT_MAPPINGS)

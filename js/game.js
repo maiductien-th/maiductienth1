@@ -1186,6 +1186,11 @@
       // LAYER 2: Drifting Water Shimmers & Raindrop Surface Ripples following winding curves
       this._renderWaterSurfaceFX(ctx, visTop, visBot);
 
+      // LAYER 2.5: In-World Wooden Gift Signboards planted in grassy meadows along the winding river
+      if (this.storage.settings.showMapSignboards !== false) {
+        this._renderMapSignboards(ctx, visTop, visBot);
+      }
+
       // Frustum-culled visible players sorted by depth Y
       const visiblePlayers = [];
       for (let i = 0; i < this.world.slots.length; i++) {
@@ -1225,6 +1230,104 @@
       this._renderWeatherOverlay(ctx);
 
       ctx.restore();
+    }
+
+    _renderMapSignboards(ctx, visTop, visBot) {
+      const gb = this.assets.manifest.giftBoard;
+      if (!gb) return;
+      const img = this.assets.get(gb.path);
+      if (!img) return;
+      const boards = this.world.signboards || [];
+      const aspect = img.naturalHeight / img.naturalWidth;
+
+      for (let i = 0; i < boards.length; i++) {
+        const b = boards[i];
+        const bw = b.w;
+        const bh = bw * aspect;
+        if (b.y + bh * 0.65 < visTop - 40 || b.y - bh * 0.65 > visBot + 40) continue;
+
+        const postH = 22;
+        const framePad = 5;
+        const fw = bw + framePad * 2;
+        const fh = bh + framePad * 2;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        if (b.tilt) ctx.rotate(b.tilt);
+
+        // Soft contact shadow planted on the grass under the signboard
+        ctx.fillStyle = 'rgba(8, 22, 14, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(3, fh * 0.5 + postH - 1, fw * 0.46, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Two sturdy wooden support posts planted into the meadow
+        const postOffsetX = fw * 0.30;
+        const postW = 9;
+        [-postOffsetX, postOffsetX].forEach((px) => {
+          ctx.fillStyle = '#4e2e16';
+          ctx.fillRect(px - postW * 0.5, fh * 0.5 - 3, postW, postH);
+          ctx.fillStyle = '#6e4321';
+          ctx.fillRect(px - postW * 0.5 + 1.5, fh * 0.5 - 3, 3, postH - 1);
+          ctx.strokeStyle = '#2a1609';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px - postW * 0.5, fh * 0.5 - 3, postW, postH);
+        });
+
+        // Wooden roof trim & outer plank frame
+        this._roundRect(ctx, -fw * 0.5, -fh * 0.5, fw, fh, 9);
+        ctx.fillStyle = '#4a2a14';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#2c1709';
+        ctx.stroke();
+
+        // Inner warm bevel border
+        this._roundRect(ctx, -fw * 0.5 + 2, -fh * 0.5 + 2, fw - 4, fh - 4, 7);
+        ctx.strokeStyle = '#8b5a2b';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Draw crisp user Gift Signboard image inside wooden frame (rounded clip)
+        ctx.save();
+        this._roundRect(ctx, -bw * 0.5, -bh * 0.5, bw, bh, 5);
+        ctx.clip();
+        ctx.drawImage(img, -bw * 0.5, -bh * 0.5, bw, bh);
+        // Subtle natural daylight vignette so board blends organically with painted meadow
+        ctx.fillStyle = 'rgba(20, 14, 8, 0.06)';
+        ctx.fillRect(-bw * 0.5, -bh * 0.5, bw, bh);
+        ctx.restore();
+
+        // Four subtle brass corner bolts on wood frame
+        ctx.fillStyle = '#d9b36c';
+        [
+          [-fw * 0.5 + 4, -fh * 0.5 + 4],
+          [fw * 0.5 - 4, -fh * 0.5 + 4],
+          [-fw * 0.5 + 4, fh * 0.5 - 4],
+          [fw * 0.5 - 4, fh * 0.5 - 4]
+        ].forEach(([nx, ny]) => {
+          ctx.beginPath();
+          ctx.arc(nx, ny, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Tiny hand-drawn grass blades around post bases so it looks physically rooted in grass
+        ctx.strokeStyle = '#2d6a2e';
+        ctx.lineWidth = 1.6;
+        [-postOffsetX, postOffsetX].forEach((px) => {
+          const gy = fh * 0.5 + postH - 1;
+          ctx.beginPath();
+          ctx.moveTo(px - 6, gy);
+          ctx.lineTo(px - 9, gy - 6);
+          ctx.moveTo(px - 1, gy + 1);
+          ctx.lineTo(px - 2, gy - 7);
+          ctx.moveTo(px + 5, gy);
+          ctx.lineTo(px + 8, gy - 6);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+      }
     }
 
     _renderMapTiles(ctx, visTop, visBot) {

@@ -93,6 +93,7 @@
         chkSound: $('chk-sound'),
         chkVoice: $('chk-voice'),
         chkFeed: $('chk-feed'),
+        chkSignboards: $('chk-signboards'),
         chkAutoScroll: $('chk-autoscroll'),
         rngScrollSpeed: $('rng-scroll-speed'),
         inpWsUrl: $('inp-ws-url'),
@@ -173,6 +174,11 @@
         this.storage.settings.showChatFeed = e.target.checked;
         this.storage.scheduleSave();
         this.el.liveFeed.classList.toggle('hidden', !e.target.checked);
+      });
+
+      this.el.chkSignboards.addEventListener('change', (e) => {
+        this.storage.settings.showMapSignboards = e.target.checked;
+        this.storage.scheduleSave();
       });
 
       this.el.chkAutoScroll.addEventListener('change', (e) => {
@@ -370,6 +376,7 @@
       this.el.chkSound.checked = !!s.soundEnabled;
       this.el.chkVoice.checked = !!s.voiceEnabled;
       this.el.chkFeed.checked = !!s.showChatFeed;
+      this.el.chkSignboards.checked = s.showMapSignboards !== false;
       this.el.chkAutoScroll.checked = !!s.cameraAutoScroll;
       this.el.rngScrollSpeed.value = s.scrollSpeed || 26;
       this.el.inpWsUrl.value = s.wsUrl || 'ws://localhost:21213';

@@ -128,12 +128,12 @@
         'submarine',
         'lamborghini',
         'ferrari',
-        'tractor',
         'boat',
-        'tent',
         'waiter',
-        'buff_common',
         'change_char',
+        'tractor',
+        'tent',
+        'buff_common',
         'zoom',
         'bait'
       ];
@@ -146,20 +146,25 @@
           .map((s) => s.trim().toLowerCase())
           .filter(Boolean);
         for (let k = 0; k < keywords.length; k++) {
-          if (lower.includes(keywords[k])) return actionId;
+          const kw = keywords[k];
+          if (kw.length <= 2) {
+            if (lower === kw || new RegExp(`(^|\\s)${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|\\s)`).test(lower)) {
+              return actionId;
+            }
+          } else if (lower.includes(kw)) {
+            return actionId;
+          }
         }
       }
 
-      // Smart coin-tier fallback for unmapped TikTok gifts
-      if (coins >= 1000) return 'submarine';
-      if (coins >= 500) return 'lamborghini';
-      if (coins >= 200) return 'buff_special';
-      if (coins >= 100) return 'ferrari';
-      if (coins >= 50) return 'boat';
-      if (coins >= 25) return 'tent';
+      // Smart coin-tier fallback matching the signboard tiers
+      if (coins >= 199) return 'buff_special';
+      if (coins >= 100) return 'boat';
+      if (coins >= 99) return 'waiter';
+      if (coins >= 30) return 'lamborghini';
+      if (coins >= 20) return 'change_char';
       if (coins >= 10) return 'buff_common';
-      if (coins >= 5) return 'waiter';
-      if (coins >= 3) return 'change_char';
+      if (coins >= 5) return 'zoom';
       return 'bait';
     }
   }

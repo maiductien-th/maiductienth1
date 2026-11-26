@@ -2420,5 +2420,10 @@ window.ASSET_MANIFEST = {
         "size": 21150
       }
     ]
+  },
+  "giftBoard": {
+    "path": "assets/map/gift_board.jpg",
+    "w": 540,
+    "h": 625
   }
 };
