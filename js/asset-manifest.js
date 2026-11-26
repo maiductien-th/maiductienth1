@@ -2421,9 +2421,24 @@ window.ASSET_MANIFEST = {
       }
     ]
   },
-  "giftBoard": {
-    "path": "assets/map/gift_board.jpg",
-    "w": 540,
-    "h": 625
-  }
+  "giftBoards": [
+    {
+      "id": "gift_board_1",
+      "path": "assets/map/gift_board_1.jpg",
+      "w": 451,
+      "h": 706
+    },
+    {
+      "id": "gift_board_2",
+      "path": "assets/map/gift_board_2.jpg",
+      "w": 451,
+      "h": 706
+    },
+    {
+      "id": "gift_board_3",
+      "path": "assets/map/gift_board_3.jpg",
+      "w": 451,
+      "h": 706
+    }
+  ]
 };

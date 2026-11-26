@@ -1233,15 +1233,16 @@
     }
 
     _renderMapSignboards(ctx, visTop, visBot) {
-      const gb = this.assets.manifest.giftBoard;
-      if (!gb) return;
-      const img = this.assets.get(gb.path);
-      if (!img) return;
+      const gbList = this.assets.manifest.giftBoards;
+      if (!gbList || !gbList.length) return;
       const boards = this.world.signboards || [];
-      const aspect = img.naturalHeight / img.naturalWidth;
 
       for (let i = 0; i < boards.length; i++) {
         const b = boards[i];
+        const gb = gbList[(b.boardIdx || 0) % gbList.length];
+        const img = this.assets.get(gb.path);
+        if (!img) continue;
+        const aspect = img.naturalHeight / img.naturalWidth;
         const bw = b.w;
         const bh = bw * aspect;
         if (b.y + bh * 0.65 < visTop - 40 || b.y - bh * 0.65 > visBot + 40) continue;

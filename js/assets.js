@@ -20,7 +20,7 @@
       const m = this.manifest;
 
       m.maps.forEach((x) => paths.push(x.path));
-      if (m.giftBoard) paths.push(m.giftBoard.path);
+      (m.giftBoards || []).forEach((x) => paths.push(x.path));
       m.characters.forEach((x) => paths.push(x.path));
       m.faces.forEach((x) => paths.push(x.path));
       if (m.waiter) paths.push(m.waiter.path);

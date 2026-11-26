@@ -176,22 +176,21 @@
     }
 
     /**
-     * Place wooden gift signboards naturally inside the wide open grassy meadows
-     * formed by each dramatic S-curve bend (2 per tile, well clear of water & anglers!).
+     * Place enlarged, ultra-readable 4-gift wooden signboards inside the wide meadows
+     * formed by each S-curve bend, cycling Board 1 -> Board 2 -> Board 3 down the river!
      */
     _buildSignboards() {
       const boards = [];
+      let boardCounter = 0;
       for (let i = 0; i < this.numTiles; i++) {
         const tile = this.tileSequence[i];
         const baseY = i * this.tileH;
         if (tile.id === 'tile_wind_a') {
-          // Upper-right lush open meadow & lower-left mossy clearing
-          boards.push({ x: 446, y: baseY + 258, w: 152, tilt: 0.022, side: 'right' });
-          boards.push({ x: 94, y: baseY + 675, w: 154, tilt: -0.020, side: 'left' });
+          boards.push({ x: 434, y: baseY + 292, w: 192, tilt: 0.018, side: 'right', boardIdx: boardCounter++ % 3 });
+          boards.push({ x: 104, y: baseY + 652, w: 192, tilt: -0.018, side: 'left', boardIdx: boardCounter++ % 3 });
         } else {
-          // Upper-left woodland meadow & lower-right fenced grass meadow
-          boards.push({ x: 98, y: baseY + 358, w: 156, tilt: -0.022, side: 'left' });
-          boards.push({ x: 440, y: baseY + 735, w: 156, tilt: 0.020, side: 'right' });
+          boards.push({ x: 104, y: baseY + 358, w: 192, tilt: -0.018, side: 'left', boardIdx: boardCounter++ % 3 });
+          boards.push({ x: 434, y: baseY + 735, w: 192, tilt: 0.018, side: 'right', boardIdx: boardCounter++ % 3 });
         }
       }
       return boards;
