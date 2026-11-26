@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Câu Cá Vạn Cân · TikTok Live Interactive Game (9:16)</title>
+  <meta name="description" content="Game tương tác TikTok Live chủ đề Câu Cá Vạn Cân khung hình dọc 9:16 chuẩn OBS / TikTok Live Studio, kết nối TikFinity WebSocket." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="studio-backdrop" id="studio-backdrop">
+    <!-- 9:16 Vertical OBS / TikTok Live Stage -->
+    <section class="stage-frame" id="stage-frame" aria-label="Khung game Câu Cá Vạn Cân 9:16">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- TOP HUD (positioned cleanly for TikTok Live 9:16) -->
+      <header class="hud-top">
+        <div class="hud-status-bar">
+          <div class="status-pills-left">
+            <span class="hud-pill pill-players" id="hud-players" title="Số người đang câu trên hồ (tối đa 1000)">
+              <span class="pill-ico">🎣</span>
+              <strong id="stat-players">0</strong><span class="pill-dim">/1000</span>
+            </span>
+            <span class="hud-pill pill-weather" id="hud-weather" title="Thời tiết hiện tại">
+              <span id="stat-weather-ico">🌧️</span>
+              <span id="stat-weather-name">Trời Mưa</span>
+            </span>
+            <span class="hud-pill pill-ws" id="hud-ws-badge" title="Trạng thái kết nối TikFinity">
+              <span class="ws-dot" id="ws-dot"></span>
+              <span id="ws-label">Offline</span>
+            </span>
+          </div>
+
+          <div class="status-pills-right">
+            <button class="hud-icon-btn" id="btn-open-bxh" title="Bảng Xếp Hạng (BXH)" aria-label="Mở bảng xếp hạng">🏆</button>
+            <button class="hud-icon-btn" id="btn-open-gifts" title="Bảng Quà Tặng & Tính Năng" aria-label="Bảng quà tặng">🎁</button>
+            <button class="hud-icon-btn" id="btn-toggle-sound" title="Bật/Tắt Âm Thanh (M)" aria-label="Âm thanh">🔊</button>
+            <button class="hud-icon-btn" id="btn-toggle-voice" title="Bật/Tắt Giọng Đọc AI" aria-label="Giọng đọc AI">🗣️</button>
+            <button class="hud-icon-btn btn-gear" id="btn-toggle-admin" title="Bảng Điều Khiển Admin (Phím H)" aria-label="Mở Admin">⚙️</button>
+          </div>
+        </div>
+
+        <!-- BIGGEST CATCH OF THE ROUND CARD (Matches reference image 1!) -->
+        <div class="record-card" id="record-card">
+          <div class="record-avatar-ring">
+            <img id="record-fish-img" src="" alt="Cá lớn nhất vòng" />
+          </div>
+          <div class="record-info">
+            <div class="record-kicker">CÁ LỚN NHẤT VÒNG</div>
+            <div class="record-fish-name" id="record-fish-name">Đang chờ cần thủ...</div>
+            <div class="record-catcher" id="record-catcher">Comment "1" để vào câu ngay!</div>
+          </div>
+          <div class="record-weight-box" id="record-weight-box">0,0 kg</div>
+        </div>
+
+        <!-- GIFT / FEATURE ANNOUNCEMENT BANNER -->
+        <div class="gift-banner hidden" id="gift-banner">
+          <img class="gift-banner-img" id="gift-banner-img" src="" alt="" />
+          <div class="gift-banner-body">
+            <div class="gift-banner-title" id="gift-banner-title">Tặng quà</div>
+            <div class="gift-banner-sub" id="gift-banner-sub">Đã nhận vật phẩm!</div>
+          </div>
+        </div>
+
+        <!-- ZOOM INDICATOR CHIP (visible during 5s camera focus, never overlaps gift banner) -->
+        <div class="zoom-chip hidden" id="zoom-chip">
+          <span class="zoom-pulse"></span>
+          <span id="zoom-chip-text">Đang soi cần thủ · 5s</span>
+        </div>
+      </header>
+
+      <!-- RARE FISH TOAST CARD -->
+      <div class="rare-toast hidden" id="rare-toast">
+        <div class="rare-toast-badge">✨ CÁ HIẾM ✨</div>
+        <div class="rare-toast-row">
+          <div class="rare-toast-img-wrap">
+            <img id="rare-toast-img" src="" alt="" />
+          </div>
+          <div class="rare-toast-info">
+            <div class="rare-toast-fish" id="rare-toast-fish">Cá Rồng Cam</div>
+            <div class="rare-toast-catcher" id="rare-toast-catcher">bởi Cần Thủ</div>
+            <div class="rare-toast-stats">
+              <span class="rare-kg" id="rare-toast-kg">46,0 kg</span>
+              <span class="rare-xp" id="rare-toast-xp">+65 XP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEGENDARY / NIGHTMARE GRAND SHOWCASE MODAL -->
+      <div class="epic-showcase hidden" id="epic-showcase">
+        <div class="epic-rays"></div>
+        <div class="epic-card" id="epic-card">
+          <div class="epic-tier-badge" id="epic-tier-badge">👑 CÁ HUYỀN THOẠI 👑</div>
+          <div class="epic-fish-stage">
+            <img id="epic-fish-img" src="" alt="" />
+          </div>
+          <h2 class="epic-fish-name" id="epic-fish-name">Cá Chép Thôn Thiên</h2>
+          <div class="epic-weight-pill" id="epic-weight-pill">1.250,0 kg</div>
+          <div class="epic-catcher-line" id="epic-catcher-line">Cần thủ: <strong>VIP</strong> · +350 XP</div>
+        </div>
+      </div>
+
+      <!-- RIGHT-EDGE RIVER MINIMAP / SCROLLBAR FOR 1000 SLOTS -->
+      <aside class="river-scrollbar" id="river-scrollbar" title="Kéo để lướt dọc bờ sông (1000 vị trí)">
+        <div class="river-track" id="river-track">
+          <div class="river-occupied-bar" id="river-occupied-bar"></div>
+          <div class="river-thumb" id="river-thumb"></div>
+        </div>
+        <div class="river-zone-label" id="river-zone-label">1-28</div>
+      </aside>
+
+      <!-- BOTTOM HUD -->
+      <footer class="hud-bottom">
+        <!-- Live Event Chat Feed (toggleable in Admin) -->
+        <div class="live-feed" id="live-feed" aria-live="polite"></div>
+
+        <!-- Weather & Call-to-Action Pill (exact styling from reference screenshots!) -->
+        <div class="weather-banner weather-rain" id="weather-banner">
+          <span id="weather-banner-text">TRỜI MƯA · CÁ LỚN DỄ CẮN</span>
+        </div>
+
+        <!-- Compact hint for streamer -->
+        <div class="hint-strip" id="hint-strip">
+          Comment <strong>"1"</strong> vào hồ · Tặng quà mua mồi câu (5 lượt) · Phím <strong>H</strong> mở Admin
+        </div>
+      </footer>
+
+      <!-- AUDIO UNLOCK FLOATING PROMPT (disappears on first click) -->
+      <button class="audio-unlock-btn hidden" id="audio-unlock-btn">
+        🔊 Bấm để bật âm thanh & giọng đọc AI
+      </button>
+
+      <!-- LEADERBOARD MODAL (BXH) -->
+      <div class="stage-modal hidden" id="modal-bxh">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h3>🏆 Bảng Xếp Hạng Câu Cá Vạn Cân</h3>
+            <button class="modal-close" data-close="modal-bxh">✕</button>
+          </div>
+          <div class="bxh-tabs">
+            <button class="bxh-tab active" data-tab="weight">Tổng Cân (kg)</button>
+            <button class="bxh-tab" data-tab="best">Cá Khủng Nhất</button>
+            <button class="bxh-tab" data-tab="level">Cấp Độ (Lv)</button>
+          </div>
+          <div class="bxh-list" id="bxh-list"></div>
+        </div>
+      </div>
+
+      <!-- GIFT GUIDE MODAL -->
+      <div class="stage-modal hidden" id="modal-gifts">
+        <div class="modal-box modal-gifts-box">
+          <div class="modal-header">
+            <h3>🎁 Bảng Quà Tặng & Quyền Lợi</h3>
+            <button class="modal-close" data-close="modal-gifts">✕</button>
+          </div>
+          <div class="gift-guide-list" id="gift-guide-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN CONTROL DRAWER (Outside/Over Stage, hidden via H key) -->
+    <aside class="admin-panel hidden" id="admin-panel" aria-label="Bảng điều khiển Admin">
+      <div class="admin-header">
+        <div>
+          <h1>🎣 Quản Trị Câu Cá Vạn Cân</h1>
+          <p class="admin-sub">Phím <strong>H</strong> ẩn/hiện · Tối ưu OBS & TikTok Live Studio</p>
+        </div>
+        <button class="modal-close" id="btn-close-admin" title="Đóng (H)">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-atab="quick">Test Nhanh</button>
+        <button class="admin-tab" data-atab="tikfinity">TikFinity & Quà</button>
+        <button class="admin-tab" data-atab="settings">Hồ & Camera</button>
+      </div>
+
+      <!-- TAB 1: QUICK CONTROLS -->
+      <div class="admin-body" id="atab-quick">
+        <div class="admin-section">
+          <div class="section-title">Chế Độ Giả Lập & Âm Thanh</div>
+          <div class="toggle-grid">
+            <label class="toggle-row">
+              <span>🤖 Bot Giả Lập Offline</span>
+              <input type="checkbox" id="chk-bot" checked />
+            </label>
+            <label class="toggle-row">
+              <span>🔊 Hiệu Ứng Âm Thanh</span>
+              <input type="checkbox" id="chk-sound" checked />
+            </label>
+            <label class="toggle-row">
+              <span>🗣️ Giọng Đọc AI Tiếng Việt</span>
+              <input type="checkbox" id="chk-voice" checked />
+            </label>
+            <label class="toggle-row">
+              <span>💬 Hiện Khung Chat Mini</span>
+              <input type="checkbox" id="chk-feed" checked />
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-title">Giả Lập Tương Tác TikTok</div>
+          <div class="btn-grid-2">
+            <button class="adm-btn btn-primary" id="act-join">🎣 Comment "1" (Vào hồ)</button>
+            <button class="adm-btn btn-gold" id="act-buy-bait">🪱 Tặng Quà Mua Mồi (+5)</button>
+            <button class="adm-btn" id="act-comment">💬 Giả Lập Comment</button>
+            <button class="adm-btn" id="act-like">❤️ Giả Lập Thả Tim</button>
+            <button class="adm-btn" id="act-follow">➕ Giả Lập Follow</button>
+            <button class="adm-btn" id="act-zoom">🎯 Test Soi Camera 5s</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-title">Giả Lập Quà Trang Bị, Nhân Viên & Buff</div>
+          <div class="btn-grid-2">
+            <button class="adm-btn" id="act-gift-tent">⛺ Quà Lều Cắm Trại</button>
+            <button class="adm-btn" id="act-gift-boat">🚣 Quà Thuyền Gỗ</button>
+            <button class="adm-btn" id="act-gift-tractor">🚜 Quà Máy Cày Độ</button>
+            <button class="adm-btn" id="act-gift-ferrari">🏎️ Quà Siêu Xe Ferrari</button>
+            <button class="adm-btn btn-gold" id="act-gift-lambo">🏎️ Quà Lamborghini</button>
+            <button class="adm-btn btn-gold" id="act-gift-sub">🚤 Quà Tàu Ngầm VIP</button>
+            <button class="adm-btn btn-teal" id="act-gift-waiter">🍽️ Quà Gọi Đồ Ăn (NV)</button>
+            <button class="adm-btn btn-teal" id="act-gift-buff-common">🔥 Quà Buff Thường</button>
+            <button class="adm-btn btn-crimson" id="act-gift-buff-special">⚡ Quà Buff Đặc Biệt</button>
+            <button class="adm-btn" id="act-gift-random">🎁 Quà Ngẫu Nhiên</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-title">Test Kéo Cá Khủng & Thời Tiết</div>
+          <div class="btn-grid-2">
+            <button class="adm-btn" id="act-catch-rare">✨ Test Câu Cá Hiếm</button>
+            <button class="adm-btn btn-gold" id="act-catch-legendary">👑 Test Cá Huyền Thoại</button>
+            <button class="adm-btn btn-crimson" id="act-catch-nightmare">👹 Test Quái Ác Mộng</button>
+            <button class="adm-btn btn-teal" id="act-weather">🌦️ Đổi Thời Tiết</button>
+            <button class="adm-btn" id="act-bxh">🏆 Xem BXH</button>
+            <button class="adm-btn" id="act-stress">⚡ Thêm +50 Cần Thủ</button>
+            <button class="adm-btn btn-danger full-span" id="act-clear">🗑️ Xóa Toàn Bộ Hồ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TIKFINITY WEBSOCKET & GIFT MAPPING -->
+      <div class="admin-body hidden" id="atab-tikfinity">
+        <div class="admin-section">
+          <div class="section-title">Kết Nối TikFinity WebSocket</div>
+          <div class="ws-row">
+            <input type="text" id="inp-ws-url" value="ws://localhost:21213" placeholder="ws://localhost:21213" />
+            <button class="adm-btn btn-primary" id="btn-ws-connect">Kết Nối</button>
+          </div>
+          <div class="ws-status-line" id="adm-ws-status">Trạng thái: Chưa kết nối (đang chạy offline)</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-title">Cấu Hình Tên Quà TikTok (phân cách bằng dấu phẩy)</div>
+          <div class="gift-map-editor" id="gift-map-editor"></div>
+          <button class="adm-btn btn-primary full-span" id="btn-save-gifts" style="margin-top:8px;">💾 Lưu Cấu Hình Quà</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: LAKE & CAMERA SETTINGS -->
+      <div class="admin-body hidden" id="atab-settings">
+        <div class="admin-section">
+          <div class="section-title">Điều Khiển Camera Dọc Bờ Sông (1000 Slot)</div>
+          <label class="toggle-row">
+            <span>🎥 Tự Động Lướt Dọc Bờ Sông</span>
+            <input type="checkbox" id="chk-autoscroll" checked />
+          </label>
+          <div class="btn-grid-2" style="margin-top:8px;">
+            <button class="adm-btn" id="act-cam-top">⬆️ Về Đầu Hồ</button>
+            <button class="adm-btn" id="act-cam-active">🎯 Đến Khu Đông Nhất</button>
+          </div>
+          <div class="range-row">
+            <label for="rng-scroll-speed">Tốc độ lướt camera:</label>
+            <input type="range" id="rng-scroll-speed" min="8" max="90" value="26" />
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <div class="section-title">Thông Số & Lưu Trữ</div>
+          <div class="stats-summary" id="adm-stats-summary"></div>
+          <button class="adm-btn btn-danger full-span" id="act-reset-bxh" style="margin-top:8px;">🧹 Xóa Dữ Liệu BXH (localStorage)</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Zero-fetch offline asset manifest + modular engine scripts -->
+  <script src="js/asset-manifest.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/tiktok.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
